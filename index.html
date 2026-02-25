@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ultimate Quiz App Pro</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>🔥 Ultimate Quiz Pro</h1>
+        
+        <div class="button-group">
+            <button onclick="toggleDark()" id="darkModeBtn">🌙 Dark Mode</button>
+            <button onclick="goFullScreen()">⛶ Full Screen</button>
+            <button onclick="showSettings()">⚙️ Settings</button>
+        </div>
+
+        <!-- Auth Section -->
+        <div id="authBox" class="card">
+            <h2>Welcome to Quiz Pro!</h2>
+            <input type="text" id="username" placeholder="Enter Your Username" autocomplete="off">
+            <div class="button-group">
+                <button onclick="startApp()">🚀 Start Quiz</button>
+                <button onclick="showAdminPanel()">👑 Admin</button>
+            </div>
+            <p id="greeting"></p>
+        </div>
+
+        <!-- Quiz Section -->
+        <div id="quizBox" class="hidden">
+            <div class="card">
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <span class="stat-value" id="playerName"></span>
+                        <span class="stat-label">Player</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-value" id="streak">0</span>
+                        <span class="stat-label">🔥 Streak</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-value" id="coinDisplay">0</span>
+                        <span class="stat-label">🪙 Coins</span>
+                    </div>
+                </div>
+
+                <div class="filter-section">
+                    <select id="subject">
+                        <option value="all">📚 All Subjects</option>
+                        <option value="science">🔬 Science</option>
+                        <option value="sports">⚽ Sports</option>
+                        <option value="history">📜 History</option>
+                        <option value="geography">🌍 Geography</option>
+                    </select>
+
+                    <select id="level">
+                        <option value="all">📊 All Levels</option>
+                        <option value="easy">🌟 Easy</option>
+                        <option value="medium">⭐⭐ Medium</option>
+                        <option value="hard">⭐⭐⭐ Hard</option>
+                    </select>
+
+                    <input type="text" id="search" placeholder="🔍 Search questions...">
+                </div>
+
+                <div class="progress">
+                    <div class="progress-bar" id="progressBar"></div>
+                </div>
+
+                <div class="timer-controls">
+                    <div id="timer" class="timer">⏱️ 20s</div>
+                    <button onclick="toggleTimerPause()" id="pauseTimerBtn" class="timer-button">⏸️ Pause</button>
+                </div>
+                
+                <h2 id="question"></h2>
+                <img id="qImage" class="quiz-image hidden" alt="Question image">
+                
+                <div id="options" class="options-grid"></div>
+                
+                <div id="feedback"></div>
+                <div id="explanation"></div>
+
+                <div class="button-group">
+                    <button onclick="nextQuestion()" id="nextBtn" disabled>➡️ Next</button>
+                    <button onclick="restartQuiz()">🔄 Restart</button>
+                    <button onclick="shareScore()">📤 Share</button>
+                    <button onclick="inviteFriend()">📨 Invite</button>
+                    <button onclick="exitApp()">🚪 Exit</button>
+                </div>
+
+                <div id="badges" class="badge-container"></div>
+            </div>
+
+            <!-- Result Card -->
+            <div id="resultBox" class="card hidden">
+                <h2>🏆 Quiz Complete!</h2>
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <span class="stat-value" id="finalScore"></span>
+                        <span class="stat-label">Score</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-value" id="finalAccuracy"></span>
+                        <span class="stat-label">Accuracy</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-value" id="finalRank"></span>
+                        <span class="stat-label">Rank</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Leaderboard -->
+            <div id="leaderboard" class="card">
+                <h3>🏅 Leaderboard</h3>
+                <div id="leaderboardList"></div>
+            </div>
+
+            <!-- Analytics -->
+            <div id="analytics" class="card">
+                <h3>📊 Your Progress</h3>
+                <div id="analyticsContent"></div>
+            </div>
+        </div>
+
+        <!-- Admin Panel -->
+        <div id="adminBox" class="card hidden">
+            <h2>👑 Admin Dashboard</h2>
+            <div class="admin-section">
+                <h3>Add New Question</h3>
+                <input type="text" id="newQ" placeholder="Question">
+                <input type="text" id="opt1" placeholder="Option 1">
+                <input type="text" id="opt2" placeholder="Option 2">
+                <input type="text" id="opt3" placeholder="Option 3">
+                <input type="text" id="opt4" placeholder="Option 4">
+                <input type="text" id="correct" placeholder="Correct Answer">
+                <input type="url" id="imgUrl" placeholder="Image URL (optional)">
+                
+                <select id="sub">
+                    <option value="science">🔬 Science</option>
+                    <option value="sports">⚽ Sports</option>
+                    <option value="history">📜 History</option>
+                    <option value="geography">🌍 Geography</option>
+                </select>
+                
+                <select id="lvl">
+                    <option value="easy">🌟 Easy</option>
+                    <option value="medium">⭐⭐ Medium</option>
+                    <option value="hard">⭐⭐⭐ Hard</option>
+                </select>
+
+                <div class="button-group">
+                    <button onclick="addQuestion()">➕ Add Question</button>
+                    <button onclick="exportQuestions()">📥 Export</button>
+                    <button onclick="importQuestions()">📤 Import</button>
+                    <button onclick="clearAllData()">⚠️ Clear Data</button>
+                    <button onclick="exitApp()">🚪 Exit</button>
+                </div>
+
+                <div id="questionCount"></div>
+            </div>
+        </div>
+
+        <!-- Settings Modal -->
+        <div id="settingsModal" class="modal hidden">
+            <h3>⚙️ Settings</h3>
+            <label>
+                <input type="checkbox" id="soundEnabled" checked> Enable Sound Effects
+            </label>
+            <label>
+                <input type="checkbox" id="animationsEnabled" checked> Enable Animations
+            </label>
+            <label>
+                <input type="checkbox" id="allowPause" checked> Allow Timer Pause
+            </label>
+            <label>
+                <input type="number" id="timerDuration" value="20" min="5" max="60"> Timer Duration (seconds)
+            </label>
+            <div class="button-group">
+                <button onclick="saveSettings()">Save</button>
+                <button onclick="closeSettings()">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
